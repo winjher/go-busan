@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GO Busan</title>
+<style>
+:root{--blue:#2b4c9b;--blue-d:#1c3270;--brown:#d1495b;--gold:#e0a526;--sand:#f6f3ee;--ink:#1f2a30;--muted:#617078;--card:#fff;--line:#e3dccf;--safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root{--sand:#14191c;--ink:#e9eff2;--muted:#9fb0b8;--card:#1d2529;--line:#33414a;--blue:#8fa8f0;--blue-d:#b9c8f7;--brown:#d2ad8f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sand);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:var(--safe-t) 0 calc(var(--safe-b) + 96px)}
+header{background:linear-gradient(135deg,#1c3270,#2b4c9b 55%,#d1495b);color:#fff;padding:24px 18px 20px;border-radius:0 0 28px 28px;box-shadow:0 8px 24px rgba(28,50,112,.25)}
+header h1{margin:0;font-size:1.5rem;font-weight:800}
+header p{margin:6px 0 0;font-size:.88rem;opacity:.95}
+.badge{display:inline-block;margin-top:10px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:5px 12px;font-size:.78rem;font-weight:700}
+nav{position:fixed;left:14px;right:14px;bottom:calc(14px + var(--safe-b));max-width:680px;margin:0 auto;display:flex;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 10px 30px rgba(0,0,0,.18);z-index:20;overflow:hidden}
+nav button{flex:1;padding:11px 2px;border:0;background:none;color:var(--muted);font-size:.72rem;font-weight:700;cursor:pointer;border-bottom:3px solid transparent}
+nav button b{display:block;font-size:1.15rem}
+nav button.on{color:var(--blue-d);background:rgba(43,76,155,.1);border-bottom-color:var(--gold)}
+main{max-width:720px;margin:0 auto;padding:14px}
+.sec{display:none}.sec.on{display:block}
+h2{font-size:1.15rem;margin:20px 0 8px;color:var(--blue-d)}
+.note{font-size:.8rem;color:var(--muted);line-height:1.45}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}
+.card h3{margin:0 0 4px;font-size:1rem}
+.card p{margin:4px 0;font-size:.88rem;color:var(--muted);line-height:1.45}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
+.price{font-weight:800;color:var(--blue-d)}
+.btn{display:block;width:100%;padding:12px;border:0;border-radius:13px;background:linear-gradient(135deg,var(--blue),var(--brown));color:#fff;font-weight:700;font-size:.95rem;cursor:pointer}
+.btn.sm{display:inline-block;width:auto;padding:8px 14px;font-size:.84rem}
+.btn.alt{background:var(--card);color:var(--blue-d);border:2px solid var(--blue)}
+.pill{display:inline-block;font-size:.72rem;background:rgba(224,165,38,.2);border:1px solid var(--gold);border-radius:999px;padding:3px 10px;margin:0 4px 4px 0;font-weight:600}
+.alert{background:rgba(224,165,38,.16);border:1px solid var(--gold);border-radius:14px;padding:12px;font-size:.84rem;line-height:1.45;margin:10px 0}
+label{display:block;font-size:.78rem;font-weight:700;color:var(--muted);margin:10px 0 4px}
+input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:12px;font-size:1rem;background:var(--sand);color:var(--ink);font-family:inherit}
+.est{background:linear-gradient(135deg,#1c3270,#d1495b);color:#fff;border-radius:16px;padding:14px;margin-top:12px}
+.est li{display:flex;justify-content:space-between;gap:8px;padding:3px 0;font-size:.88rem;list-style:none}
+.est ul{margin:6px 0 0;padding:0}.est .tot{font-weight:800;font-size:1.1rem;border-top:1px solid rgba(255,255,255,.35);margin-top:8px;padding-top:8px}
+.day{margin-top:12px}.day b{color:var(--blue-d)}
+.day ul{margin:6px 0 0 18px;padding:0;font-size:.88rem;color:var(--muted);line-height:1.6}
+.msg{display:none;margin-top:12px;padding:12px;border-radius:12px;background:rgba(43,76,155,.12);border:1px solid var(--blue);font-weight:600;font-size:.9rem}
+iframe{width:100%;height:260px;border:0;border-radius:14px}
+.log{font-size:.8rem;color:var(--muted);padding:6px 0;border-bottom:1px solid var(--line)}
+footer{text-align:center;font-size:.78rem;color:var(--muted);padding:16px}
+
+.chat-fab{position:fixed;right:16px;bottom:calc(90px + var(--safe-b));width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--blue));color:#fff;border:3px solid #fff;font-size:1.6rem;padding:0;box-shadow:0 6px 20px rgba(0,0,0,.3);cursor:pointer;z-index:30}
+.chat-panel{position:fixed;right:16px;bottom:calc(156px + var(--safe-b));width:min(360px,calc(100vw - 32px));height:min(460px,calc(100vh - 220px));background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 8px 30px rgba(0,0,0,.25);display:none;flex-direction:column;overflow:hidden;z-index:30}
+.chat-panel.open{display:flex}
+.chat-head{background:linear-gradient(135deg,var(--blue),var(--brown));color:#fff;padding:13px 16px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.chat-head button{background:none;border:0;color:#fff;font-size:1.2rem;cursor:pointer;padding:0 6px}
+.chat-body{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;background:var(--sand)}
+.bubble{max-width:84%;padding:10px 14px;border-radius:16px;font-size:.92rem;line-height:1.4;white-space:pre-line;word-break:break-word}
+.bubble.bot{background:var(--card);color:var(--ink);align-self:flex-start;border:1px solid var(--line)}
+.bubble.me{background:var(--blue);color:#fff;align-self:flex-end}
+.actrow{display:flex;flex-wrap:wrap;gap:6px;align-self:flex-start}
+.actrow button{padding:7px 12px;font-size:.8rem;font-weight:600;background:var(--blue);color:#fff;border:0;border-radius:999px;cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px;background:var(--card);border-top:1px solid var(--line)}
+.chips button{padding:6px 10px;font-size:.8rem;background:var(--card);color:var(--blue-d);border:1px solid var(--blue);border-radius:999px;cursor:pointer}
+.chat-form{display:flex;gap:6px;padding:10px;border-top:1px solid var(--line);background:var(--card)}
+.chat-form input{flex:1;padding:10px;font-size:.95rem}
+.chat-form button{padding:10px 14px;background:var(--blue);color:#fff;border:0;border-radius:12px;font-weight:700;cursor:pointer}
+.burger,.drawer,.drawer-overlay{display:none}
+@media (max-width:700px){
+  nav{display:none}
+  body{padding-bottom:calc(var(--safe-b) + 28px)}
+  header{padding-top:62px}
+  .burger{display:flex;align-items:center;justify-content:center;position:fixed;left:12px;top:calc(10px + var(--safe-t));z-index:120;width:42px;height:42px;padding:0;margin:0;border-radius:14px;border:1px solid rgba(255,255,255,.55);background:rgba(0,0,0,.28);color:#fff;font-size:1.35rem;line-height:1;cursor:pointer;backdrop-filter:blur(6px);box-shadow:0 4px 14px rgba(0,0,0,.25)}
+  .drawer-overlay{display:block;position:fixed;inset:0;z-index:125;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .25s ease}
+  .drawer{display:flex;flex-direction:column;position:fixed;top:0;bottom:0;left:0;z-index:130;width:min(280px,82vw);padding:calc(16px + var(--safe-t)) 14px calc(16px + var(--safe-b));background:var(--card);color:var(--ink);border-right:1px solid var(--line);border-radius:0 24px 24px 0;box-shadow:8px 0 30px rgba(0,0,0,.25);transform:translateX(-105%);transition:transform .25s ease;overflow-y:auto}
+  body.menu-open .drawer{transform:translateX(0)}
+  body.menu-open .drawer-overlay{opacity:1;pointer-events:auto}
+  .drawer-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+  .drawer-head b{font-size:1.1rem;color:var(--blue-d)}
+  .drawer-close{width:36px;height:36px;margin:0;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--sand);color:var(--ink);font-size:1.1rem;cursor:pointer}
+  .drawer-links{display:flex;flex-direction:column;gap:6px}
+  .drawer-links button{display:flex;align-items:center;gap:10px;width:100%;padding:13px 14px;margin:0;border:0;border-radius:14px;background:none;color:var(--ink);font-size:1rem;font-weight:700;text-align:left;cursor:pointer}
+  .drawer-links button.on{background:var(--sand);color:var(--blue-d);box-shadow:inset 3px 0 0 var(--gold)}
+  .chat-fab{bottom:calc(16px + var(--safe-b))}
+  .chat-panel{bottom:calc(82px + var(--safe-b));height:min(460px,calc(100vh - 160px))}
+}
+.pill.good{background:rgba(46,125,50,.16);border-color:#2e7d32}
+.cmodal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;padding:16px;z-index:140}
+.cmodal.open{display:flex}
+.cbox{background:var(--card);border-radius:18px;padding:18px;width:100%;max-width:420px}
+.cbox h3{margin:0 0 4px}
+</style>
+</head>
+<body>
+<header>
+  <h1>🌉 GO Busan</h1>
+  <p>Seaside temples, colorful hillside villages, markets and beaches.</p>
+  <span class="badge">🚌 By road and public transport</span>
+</header>
+
+<main>
+<section id="tours" class="sec on">
+  <h2>Busan tours and places</h2>
+  <p class="note" style="margin-top:0">All places below can be reached by road or public transport. Distances are estimates from Busan Station.</p>
+  <div class="alert">⚠️ <b>Check before you go:</b> Typhoons can hit Busan, mostly from about July to September, and beaches may close in bad weather. Check the forecast. Many sights have closing days, so confirm opening hours. A T-money transit card works on the metro and buses.</div>
+  <div id="spotList"></div>
+</section>
+
+<section id="plan" class="sec">
+  <h2>Sample Busan itineraries</h2>
+  <p class="note" style="margin-top:0">Ready-made routes. Travel times are rough. Confirm opening hours, road conditions and your pickup time before you travel.</p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap" id="itinBtns"></div>
+  <div id="itinBody"></div>
+</section>
+
+<section id="stay" class="sec">
+  <h2>Where to stay</h2>
+  <p class="note" style="margin-top:0">Pick an area first, then book a place there. Hotel and resort listings can be added once owners register.</p>
+  <div id="stayList"></div>
+</section>
+
+<section id="ride" class="sec">
+  <h2>Transfers and getting here</h2>
+  <div class="card">
+    <h3>🚌 Getting to Busan</h3>
+    <p>Gimhae International Airport is about 25 km west of the city center, with a light rail line and buses to the city. KTX high-speed trains from Seoul reach Busan Station in about 2.5 to 3 hours. Check current schedules and fares before you travel.</p>
+    <p>Inside the city, the Busan Metro, buses and taxis cover most sights, and a T-money card works on all of them. A private car with a driver is useful for Haedong Yonggungsa and for a multi-stop day.</p>
+  </div>
+
+  <form class="card" id="rideForm" onsubmit="return false">
+    <h3>Reserve a private transfer</h3>
+    <label for="rName">Full name *</label><input id="rName">
+    <label for="rPhone">Phone / WhatsApp / Viber *</label><input id="rPhone">
+    <label for="rFrom">Pickup address *</label><input id="rFrom" placeholder="e.g. Gimhae Airport or Busan Station">
+    <label for="rDest">Main destination *</label><select id="rDest" onchange="quote()"></select>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div><label for="rDate">Date *</label><input id="rDate" type="date"></div>
+      <div><label for="rTime">Pickup time *</label><input id="rTime" type="time"></div>
+      <div><label for="rPax">Passengers *</label><input id="rPax" type="number" min="1" value="4" oninput="quote()"></div>
+      <div><label for="rDays">Days</label><input id="rDays" type="number" min="1" value="1" oninput="quote()"></div>
+    </div>
+    <label for="rNotes">Notes (luggage, child seat, accessibility)</label><textarea id="rNotes" rows="2"></textarea>
+    <div class="est"><strong>Estimate</strong><ul id="qLines"></ul><div class="tot" id="qTot"></div>
+      <div style="font-size:.76rem;opacity:.9;margin-top:6px">Estimate only. Fuel, tolls, parking and overnight driver costs may be extra. Our team confirms the final price.</div></div>
+    <button type="button" class="btn" style="margin-top:12px" onclick="reserve()">Reserve my transfer</button>
+    <div class="msg" id="rMsg" role="status"></div>
+  </form>
+  <h2>My requests on this device</h2>
+  <div id="myRides"></div>
+</section>
+
+<section id="map" class="sec">
+  <h2>Find your way</h2>
+  <label for="mapSel">Place</label><select id="mapSel" onchange="renderMap()"></select>
+  <div class="card" style="margin-top:12px">
+    <iframe id="mapFrame" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map"></iframe>
+    <h3 id="mapName" style="margin-top:10px"></h3>
+    <p id="mapAddr"></p><p id="mapKm"></p>
+    <a id="mapLink" target="_blank" rel="noopener" class="btn sm alt" style="text-decoration:none;margin-top:6px">Open in Google Maps ↗</a>
+  </div>
+</section>
+<section id="agency" class="sec">
+  <h2>Travel &amp; tour agencies</h2>
+  <p class="note" style="margin-top:0">Pick an agency, send a booking request, and chat with them after they reply.</p>
+  <div id="agencyList"></div>
+
+  <form class="card" id="agBookForm" style="display:none" onsubmit="return false">
+    <h3 id="abTitle">Booking request</h3>
+    <label for="abDate">Travel date *</label><input id="abDate" type="date">
+    <label for="abPax">Group size *</label><input id="abPax" type="number" min="1" value="2">
+    <label for="abDays">Number of days</label><input id="abDays" type="number" min="1" value="1">
+    <label for="abNotes">Package, places or special requests</label><textarea id="abNotes" rows="3"></textarea>
+    <button type="button" class="btn" style="margin-top:12px" data-a="submitbook">Send booking request</button>
+    <div class="msg" id="abMsg" role="status"></div>
+  </form>
+
+  <h2>My profile</h2>
+  <div id="profileBox"></div>
+
+  <h2>My bookings</h2>
+  <div id="clientBookings"></div>
+
+  <h2>Agency owners</h2>
+  <div class="card">
+    <h3 id="agHead">List your travel &amp; tour agency</h3>
+    <p id="agPDesc">Register to receive booking requests from clients and approve them from your dashboard.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap" id="agBtns">
+      <button type="button" class="btn sm" data-a="showreg">＋ Register agency</button>
+      <button type="button" class="btn sm alt" data-a="showlogin">🔒 Agency login</button>
+    </div>
+  </div>
+
+  <form class="card" id="agRegForm" style="display:none" onsubmit="return false">
+    <h3>Agency registration</h3>
+    <label for="agName">Agency name *</label><input id="agName" placeholder="e.g. Sunrise Travel &amp; Tour">
+    <label for="agOwner">Owner / manager name *</label><input id="agOwner">
+    <label for="agEmail">Email *</label><input id="agEmail" type="email">
+    <label for="agPhone">Phone / WhatsApp / Viber</label><input id="agPhone">
+    <label for="agPermit">Tourism license / registration no. *</label><input id="agPermit">
+    <label for="agAbout">Short description</label><textarea id="agAbout" rows="3"></textarea>
+    <label style="display:flex;gap:8px;align-items:flex-start;font-weight:500;color:var(--ink)"><input type="checkbox" id="agConfirm" style="width:auto;margin-top:3px"> I confirm I am the owner or an authorized representative of this agency.</label>
+    <button type="button" class="btn" style="margin-top:12px" data-a="submitreg">Register agency</button>
+    <div class="msg" id="agMsg" role="status"></div>
+  </form>
+
+  <form class="card" id="agLoginForm" style="display:none" onsubmit="return false">
+    <h3>Agency login</h3>
+    <label for="agLoginQ">Registered agency email</label><input id="agLoginQ" type="email">
+    <button type="button" class="btn" style="margin-top:10px" data-a="dologin">Log in</button>
+    <div class="msg" id="agLoginMsg" role="status"></div>
+  </form>
+
+  <div id="agDash" style="display:none">
+    <h2 id="agDashTitle"></h2>
+    <p class="note">Arrange your clients’ bookings: filter by status, add a note, then approve or disapprove.</p>
+    <div id="agChips" style="display:flex;gap:6px;flex-wrap:wrap;margin:8px 0"></div>
+    <div id="agDashBookings"></div>
+    <button type="button" class="btn sm alt" style="margin-top:10px" data-a="logout">Log out</button>
+  </div>
+</section>
+</main>
+
+<footer>GO Busan · A travel guide by road and public transport · Plans and prices are estimates</footer>
+
+<nav>
+  <button class="on" data-t="tours"><b>🧭</b>Tours</button>
+  <button data-t="plan"><b>🗺️</b>Itinerary</button>
+  <button data-t="stay"><b>🏨</b>Stay</button>
+  <button data-t="ride"><b>🚐</b>Ride</button>
+  <button data-t="agency"><b>🧳</b>Agencies</button>
+  <button data-t="map"><b>📍</b>Map</button>
+</nav>
+<button type="button" class="burger" id="burgerBtn" aria-label="Open menu" aria-expanded="false">☰</button>
+<div class="drawer-overlay" id="drawerOverlay"></div>
+<aside class="drawer" id="drawer" aria-label="Main menu">
+  <div class="drawer-head"><b>GO Busan</b><button type="button" class="drawer-close" id="drawerClose" aria-label="Close menu">✕</button></div>
+  <div class="drawer-links" id="drawerLinks"></div>
+</aside>
+
+<div class="cmodal" id="clientModal">
+  <div class="cbox" role="dialog" aria-modal="true" aria-label="Sign up or sign in">
+    <h3>Sign up or sign in</h3>
+    <p class="note">Enter your name and email to send booking requests and chat with agencies.</p>
+    <label for="cName">Full name *</label><input id="cName" autocomplete="name">
+    <label for="cEmail">Email *</label><input id="cEmail" type="email" autocomplete="email">
+    <button type="button" class="btn" style="margin-top:12px" data-a="clientgo">Continue</button>
+    <button type="button" class="btn alt" style="margin-top:8px" data-a="clientx">Cancel</button>
+  </div>
+</div>
+<button class="chat-fab" id="chatFab" type="button" aria-label="Open chat" aria-expanded="false">💬</button>
+<div class="chat-panel" id="chatPanel" role="dialog" aria-label="GO Busan assistant">
+  <div class="chat-head"><span>GO Busan Assistant</span><button type="button" id="chatClose" aria-label="Close chat">✕</button></div>
+  <div class="chat-body" id="chatBody" aria-live="polite"></div>
+  <div class="chips" id="chatChips"></div>
+  <form class="chat-form" id="chatForm">
+    <input id="chatInput" aria-label="Ask about tours, itineraries, rides" placeholder="Ask about tours, rides, itineraries…" autocomplete="off">
+    <button type="submit">Send</button>
+  </form>
+</div>
+
+<script>
+(function(){
+var CFG={ENDPOINT:'',FLEET:[{l:'Luxury MPV',min:1,max:5,d:250000},{l:'Spacious Van',min:6,max:12,d:350000},{l:'Compact Bus / Coaster',min:13,max:25,d:500000},{l:'Full-Size Coach',min:26,max:49,d:800000}]};
+var SPOTS=[{"id": "gamcheon", "icon": "🎨", "name": "Gamcheon Culture Village", "town": "Saha District", "km": 6, "q": "Gamcheon Culture Village Busan", "tags": ["Art", "Views"], "desc": "A hillside village of colorful houses, murals, small galleries and cafés. The lanes are steep, so wear comfortable shoes."}, {"id": "haeundae", "icon": "🏖️", "name": "Haeundae Beach", "town": "Haeundae District", "km": 20, "q": "Haeundae Beach Busan", "tags": ["Beach", "Seafood"], "desc": "Busan’s best-known beach, with hotels, seafood restaurants and a long promenade."}, {"id": "yonggungsa", "icon": "⛩️", "name": "Haedong Yonggungsa Temple", "town": "Gijang County", "km": 30, "q": "Haedong Yonggungsa Temple Busan", "tags": ["Temple", "Sea views"], "desc": "A rare Buddhist temple built on the coast, with stairways down to the sea. Go early to avoid crowds."}, {"id": "jagalchi", "icon": "🐟", "name": "Jagalchi Market and Nampo", "town": "Jung District", "km": 3, "q": "Jagalchi Market Busan", "tags": ["Market", "Food"], "desc": "A large seafood market, with Gukje Market, BIFF Square and street food nearby."}, {"id": "taejongdae", "icon": "⛰️", "name": "Taejongdae Resort Park", "town": "Yeongdo District", "km": 12, "q": "Taejongdae Resort Park Busan", "tags": ["Nature", "Cliffs"], "desc": "Cliffs, a lighthouse and coastal walking paths on the southern tip. A loop train runs inside the park.
